@@ -1,5 +1,26 @@
+import { useAppointments } from './context/useAppointments'
+
 function App() {
-  return <h1 className="text-3xl font-bold text-blue-600">Hello, Scheduler!</h1>
+  const { appointments, addAppointment } = useAppointments()
+
+  return (
+    <div className="p-6">
+      <button
+        className="rounded bg-blue-600 px-4 py-2 text-white"
+        onClick={() =>
+          addAppointment({
+            title: 'Haircut',
+            clientName: 'Maria',
+            date: '2030-01-01',
+            time: '10:00',
+          })
+        }
+      >
+        Add test appointment
+      </button>
+      <p className="mt-4">Total: {appointments.length}</p>
+    </div>
+  )
 }
 
 export default App
