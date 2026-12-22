@@ -1,25 +1,25 @@
-import { useAppointments } from './context/useAppointments'
+import { Route, Routes } from 'react-router'
+import { Layout } from './components/Layout'
+import { EditAppointmentPage } from './pages/EditAppointmentPage'
+import { HomePage } from './pages/HomePage'
+import { NewAppointmentPage } from './pages/NewAppointmentPage'
+import { NotFoundPage } from './pages/NotFoundPage'
+import { SettingsPage } from './pages/SettingsPage'
 
 function App() {
-  const { appointments, addAppointment } = useAppointments()
-
   return (
-    <div className="p-6">
-      <button
-        className="rounded bg-blue-600 px-4 py-2 text-white"
-        onClick={() =>
-          addAppointment({
-            title: 'Haircut',
-            clientName: 'Maria',
-            date: '2030-01-01',
-            time: '10:00',
-          })
-        }
-      >
-        Add test appointment
-      </button>
-      <p className="mt-4">Total: {appointments.length}</p>
-    </div>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/new" element={<NewAppointmentPage />} />
+        <Route
+          path="/appointments/:id/edit"
+          element={<EditAppointmentPage />}
+        />
+        <Route path="/settings" element={<SettingsPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   )
 }
 
