@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router'
+import toast from 'react-hot-toast'
 import { useAppointments } from '../context/useAppointments'
 import { appointmentFormSchema } from '../schemas/appointment.schema'
 
@@ -73,6 +74,7 @@ export function AppointmentForm() {
       }
 
       setErrors(newErrors)
+      toast.error('Please fix the highlighted fields.')
       return
     }
 
@@ -82,6 +84,7 @@ export function AppointmentForm() {
     }
 
     addAppointment(result.data)
+    toast.success('Appointment created!')
     navigate('/')
   }
 

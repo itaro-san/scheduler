@@ -1,4 +1,5 @@
 import { Route, Routes } from 'react-router'
+import { Toaster } from 'react-hot-toast'
 import { Layout } from './components/Layout'
 import { EditAppointmentPage } from './pages/EditAppointmentPage'
 import { HomePage } from './pages/HomePage'
@@ -8,18 +9,21 @@ import { SettingsPage } from './pages/SettingsPage'
 
 function App() {
   return (
-    <Routes>
-      <Route element={<Layout />}>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/new" element={<NewAppointmentPage />} />
-        <Route
-          path="/appointments/:id/edit"
-          element={<EditAppointmentPage />}
-        />
-        <Route path="/settings" element={<SettingsPage />} />
-        <Route path="*" element={<NotFoundPage />} />
-      </Route>
-    </Routes>
+    <>
+      <Toaster position="top-right" />
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/new" element={<NewAppointmentPage />} />
+          <Route
+            path="/appointments/:id/edit"
+            element={<EditAppointmentPage />}
+          />
+          <Route path="/settings" element={<SettingsPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
+    </>
   )
 }
 
