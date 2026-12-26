@@ -1,4 +1,7 @@
 import { useState, type FormEvent } from 'react'
+import { useNavigate } from 'react-router'
+import { useAppointments } from '../context/useAppointments'
+import { appointmentFormSchema } from '../schemas/appointment.schema'
 
 interface FormValues {
   title: string
@@ -8,6 +11,8 @@ interface FormValues {
   notes: string
 }
 
+type FormErrors = Partial<Record<keyof FormValues, string>>
+
 const emptyValues: FormValues = {
   title: '',
   clientName: '',
@@ -16,10 +21,35 @@ const emptyValues: FormValues = {
   notes: '',
 }
 
+// Temporary texts: in Phase 4 these keys will be translated with i18n
+const errorMessages: Record<string, string> = {
+  'validation.titleMin': 'Title must have at least 3 characters.',
+  'validation.clientNameMin': 'Client name must have at least 2 characters.',
+  'validation.dateRequired': 'Date is required.',
+  'validation.timeRequired': 'Time is required.',
+  'validation.notesMax': 'Notes can have at most 300 characters.',
+  'validation.pastDate': 'Date and time cannot be in the past.',
+  'validation.timeConflict': 'There is already an appointment at this time.',
+}
+
 const inputClass = 'w-full rounded border bg-white px-3 py-2 text-sm'
 
+function ErrorText({ message }: { message?: string }) {
+  if (!message) return null
+
+  return (
+    <p className="mt-1 text-sm text-red-600">
+      {errorMessages[message] ?? message}
+    </p>
+  )
+}
+
 export function AppointmentForm() {
+  const navigate = useNavigate()
+  const { addAppointment, hasTimeConflict } = useAppointments()
+
   const [values, setValues] = useState<FormValues>(emptyValues)
+  const [errors, setErrors] = useState<FormErrors>({})
 
   function handleChange(field: keyof FormValues, value: string) {
     setValues((current) => ({ ...current, [field]: value }))
@@ -27,11 +57,36 @@ export function AppointmentForm() {
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    console.log('Form submitted:', values)
+
+    const result = appointmentFormSchema.safeParse({
+      ...values,
+      notes: values.notes.trim() || undefined,
+    })
+
+    if (!result.success) {
+      const newErrors: FormErrors = {}
+
+      for (const issue of result.error.issues) {
+        const field = issue.path[0] as keyof FormValues
+        // Keep only the first error of each field
+        if (!newErrors[field]) newErrors[field] = issue.message
+      }
+
+      setErrors(newErrors)
+      return
+    }
+
+    if (hasTimeConflict(result.data.date, result.data.time)) {
+      setErrors({ time: 'validation.timeConflict' })
+      return
+    }
+
+    addAppointment(result.data)
+    navigate('/')
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} noValidate className="space-y-4">
       <div>
         <label htmlFor="title" className="mb-1 block text-sm font-medium">
           Title / service
@@ -42,6 +97,7 @@ export function AppointmentForm() {
           onChange={(event) => handleChange('title', event.target.value)}
           className={inputClass}
         />
+        <ErrorText message={errors.title} />
       </div>
 
       <div>
@@ -54,6 +110,7 @@ export function AppointmentForm() {
           onChange={(event) => handleChange('clientName', event.target.value)}
           className={inputClass}
         />
+        <ErrorText message={errors.clientName} />
       </div>
 
       <div className="flex gap-4">
@@ -68,6 +125,7 @@ export function AppointmentForm() {
             onChange={(event) => handleChange('date', event.target.value)}
             className={inputClass}
           />
+          <ErrorText message={errors.date} />
         </div>
 
         <div className="flex-1">
@@ -81,6 +139,7 @@ export function AppointmentForm() {
             onChange={(event) => handleChange('time', event.target.value)}
             className={inputClass}
           />
+          <ErrorText message={errors.time} />
         </div>
       </div>
 
@@ -95,6 +154,7 @@ export function AppointmentForm() {
           onChange={(event) => handleChange('notes', event.target.value)}
           className={inputClass}
         />
+        <ErrorText message={errors.notes} />
       </div>
 
       <button
