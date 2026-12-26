@@ -16,22 +16,39 @@ const filterOptions: { value: StatusFilter; label: string }[] = [
 export function HomePage() {
   const { appointments } = useAppointments()
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all')
+  const [search, setSearch] = useState('')
 
   const visible = useMemo(() => {
-    const filtered =
-      statusFilter === 'all'
-        ? appointments
-        : appointments.filter((item) => item.status === statusFilter)
+    const term = search.trim().toLowerCase()
+
+    const filtered = appointments.filter((item) => {
+      const matchesStatus =
+        statusFilter === 'all' || item.status === statusFilter
+      const matchesSearch =
+        term === '' ||
+        item.title.toLowerCase().includes(term) ||
+        item.clientName.toLowerCase().includes(term)
+
+      return matchesStatus && matchesSearch
+    })
 
     // Closest date and time first
-    return [...filtered].sort((a, b) =>
+    return filtered.sort((a, b) =>
       `${a.date}T${a.time}`.localeCompare(`${b.date}T${b.time}`),
     )
-  }, [appointments, statusFilter])
+  }, [appointments, statusFilter, search])
 
   return (
     <section>
       <h1 className="mb-4 text-2xl font-bold">Appointments</h1>
+
+      <input
+        type="search"
+        value={search}
+        onChange={(event) => setSearch(event.target.value)}
+        placeholder="Search by title or client name"
+        className="mb-3 w-full rounded border bg-white px-3 py-2 text-sm"
+      />
 
       <div className="mb-4 flex flex-wrap gap-2">
         {filterOptions.map((option) => (
@@ -54,7 +71,7 @@ export function HomePage() {
           <p className="mb-4 text-gray-600">
             {appointments.length === 0
               ? 'No appointments yet.'
-              : 'No appointments match this filter.'}
+              : 'No appointments match your search or filter.'}
           </p>
           <Link
             to="/new"
