@@ -1,8 +1,16 @@
 import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router'
 import toast from 'react-hot-toast'
+import type { ZodType } from 'zod'
 import { useAppointments } from '../context/useAppointments'
-import { appointmentFormSchema } from '../schemas/appointment.schema'
+import {
+  appointmentBaseSchema,
+  appointmentFormSchema,
+  appointmentStatusSchema,
+  type Appointment,
+  type AppointmentFormData,
+  type AppointmentStatus,
+} from '../schemas/appointment.schema'
 
 interface FormValues {
   title: string
@@ -45,11 +53,29 @@ function ErrorText({ message }: { message?: string }) {
   )
 }
 
-export function AppointmentForm() {
+export function AppointmentForm({
+  appointment,
+}: {
+  appointment?: Appointment
+}) {
   const navigate = useNavigate()
-  const { addAppointment, hasTimeConflict } = useAppointments()
+  const { addAppointment, updateAppointment, hasTimeConflict } =
+    useAppointments()
 
-  const [values, setValues] = useState<FormValues>(emptyValues)
+  const [values, setValues] = useState<FormValues>(
+    appointment
+      ? {
+          title: appointment.title,
+          clientName: appointment.clientName,
+          date: appointment.date,
+          time: appointment.time,
+          notes: appointment.notes ?? '',
+        }
+      : emptyValues,
+  )
+  const [status, setStatus] = useState<AppointmentStatus>(
+    appointment?.status ?? 'pending',
+  )
   const [errors, setErrors] = useState<FormErrors>({})
 
   function handleChange(field: keyof FormValues, value: string) {
@@ -59,7 +85,17 @@ export function AppointmentForm() {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
 
-    const result = appointmentFormSchema.safeParse({
+    // The "no past dates" rule only applies when creating or when the date/time changed
+    const dateTimeChanged =
+      !appointment ||
+      values.date !== appointment.date ||
+      values.time !== appointment.time
+
+    const schema: ZodType<AppointmentFormData> = dateTimeChanged
+      ? appointmentFormSchema
+      : appointmentBaseSchema
+
+    const result = schema.safeParse({
       ...values,
       notes: values.notes.trim() || undefined,
     })
@@ -78,13 +114,22 @@ export function AppointmentForm() {
       return
     }
 
-    if (hasTimeConflict(result.data.date, result.data.time)) {
+    if (
+      status === 'pending' &&
+      hasTimeConflict(result.data.date, result.data.time, appointment?.id)
+    ) {
       setErrors({ time: 'validation.timeConflict' })
       return
     }
 
-    addAppointment(result.data)
-    toast.success('Appointment created!')
+    if (appointment) {
+      updateAppointment(appointment.id, { ...result.data, status })
+      toast.success('Appointment updated!')
+    } else {
+      addAppointment(result.data)
+      toast.success('Appointment created!')
+    }
+
     navigate('/')
   }
 
@@ -160,11 +205,31 @@ export function AppointmentForm() {
         <ErrorText message={errors.notes} />
       </div>
 
+      {appointment && (
+        <div>
+          <label htmlFor="status" className="mb-1 block text-sm font-medium">
+            Status
+          </label>
+          <select
+            id="status"
+            value={status}
+            onChange={(event) =>
+              setStatus(appointmentStatusSchema.parse(event.target.value))
+            }
+            className={inputClass}
+          >
+            <option value="pending">Pending</option>
+            <option value="completed">Completed</option>
+            <option value="canceled">Canceled</option>
+          </select>
+        </div>
+      )}
+
       <button
         type="submit"
         className="rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
       >
-        Save appointment
+        {appointment ? 'Save changes' : 'Save appointment'}
       </button>
     </form>
   )

@@ -6,7 +6,7 @@ export const appointmentStatusSchema = z.enum([
   'canceled',
 ])
 
-const appointmentBaseSchema = z.object({
+export const appointmentBaseSchema = z.object({
   title: z.string().trim().min(3, 'validation.titleMin'),
   clientName: z.string().trim().min(2, 'validation.clientNameMin'),
   date: z.string().min(1, 'validation.dateRequired'),
