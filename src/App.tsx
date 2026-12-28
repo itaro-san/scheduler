@@ -6,8 +6,10 @@ import { HomePage } from './pages/HomePage'
 import { NewAppointmentPage } from './pages/NewAppointmentPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { SettingsPage } from './pages/SettingsPage'
+import { useReminders } from './hooks/useReminders'
 
 function App() {
+  useReminders()
   return (
     <>
       <Toaster position="top-right" />
