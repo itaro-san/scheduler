@@ -63,5 +63,20 @@
     "notFoundAppointmentText": "This appointment does not exist or was deleted.",
     "notFoundPage": "Page not found",
     "backHome": "Back to home"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "permission": "Permission",
+    "granted": "Granted",
+    "denied": "Denied",
+    "default": "Pending",
+    "unsupported": "Not supported in this browser",
+    "request": "Request permission",
+    "test": "Test notification",
+    "deniedHelp": "Notifications are blocked. Allow them in your browser's site settings.",
+    "testTitle": "Test notification",
+    "testBody": "Notifications are working!",
+    "reminderTitle": "Upcoming appointment",
+    "reminderBody": "{{title}} with {{client}} at {{time}}"
   }
 }

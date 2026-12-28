@@ -63,5 +63,20 @@
     "notFoundAppointmentText": "Este agendamento não existe ou foi excluído.",
     "notFoundPage": "Página não encontrada",
     "backHome": "Voltar para o início"
+  },
+  "notifications": {
+    "title": "Notificações",
+    "permission": "Permissão",
+    "granted": "Concedida",
+    "denied": "Negada",
+    "default": "Pendente",
+    "unsupported": "Não suportado neste navegador",
+    "request": "Solicitar permissão",
+    "test": "Testar notificação",
+    "deniedHelp": "As notificações estão bloqueadas. Permita nas configurações do site no seu navegador.",
+    "testTitle": "Notificação de teste",
+    "testBody": "As notificações estão funcionando!",
+    "reminderTitle": "Agendamento próximo",
+    "reminderBody": "{{title}} com {{client}} às {{time}}"
   }
 }
