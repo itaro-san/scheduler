@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 import toast from 'react-hot-toast'
 import type { ZodType } from 'zod'
@@ -30,27 +31,15 @@ const emptyValues: FormValues = {
   notes: '',
 }
 
-// Temporary texts: in Phase 4 these keys will be translated with i18n
-const errorMessages: Record<string, string> = {
-  'validation.titleMin': 'Title must have at least 3 characters.',
-  'validation.clientNameMin': 'Client name must have at least 2 characters.',
-  'validation.dateRequired': 'Date is required.',
-  'validation.timeRequired': 'Time is required.',
-  'validation.notesMax': 'Notes can have at most 300 characters.',
-  'validation.pastDate': 'Date and time cannot be in the past.',
-  'validation.timeConflict': 'There is already an appointment at this time.',
-}
-
 const inputClass = 'w-full rounded border bg-white px-3 py-2 text-sm'
 
+// The message is a translation key, like "validation.titleMin"
 function ErrorText({ message }: { message?: string }) {
+  const { t } = useTranslation()
+
   if (!message) return null
 
-  return (
-    <p className="mt-1 text-sm text-red-600">
-      {errorMessages[message] ?? message}
-    </p>
-  )
+  return <p className="mt-1 text-sm text-red-600">{t(message)}</p>
 }
 
 export function AppointmentForm({
@@ -58,6 +47,7 @@ export function AppointmentForm({
 }: {
   appointment?: Appointment
 }) {
+  const { t } = useTranslation()
   const navigate = useNavigate()
   const { addAppointment, updateAppointment, hasTimeConflict } =
     useAppointments()
@@ -110,7 +100,7 @@ export function AppointmentForm({
       }
 
       setErrors(newErrors)
-      toast.error('Please fix the highlighted fields.')
+      toast.error(t('form.toastFixFields'))
       return
     }
 
@@ -124,10 +114,10 @@ export function AppointmentForm({
 
     if (appointment) {
       updateAppointment(appointment.id, { ...result.data, status })
-      toast.success('Appointment updated!')
+      toast.success(t('form.toastUpdated'))
     } else {
       addAppointment(result.data)
-      toast.success('Appointment created!')
+      toast.success(t('form.toastCreated'))
     }
 
     navigate('/')
@@ -137,7 +127,7 @@ export function AppointmentForm({
     <form onSubmit={handleSubmit} noValidate className="space-y-4">
       <div>
         <label htmlFor="title" className="mb-1 block text-sm font-medium">
-          Title / service
+          {t('form.title')}
         </label>
         <input
           id="title"
@@ -150,7 +140,7 @@ export function AppointmentForm({
 
       <div>
         <label htmlFor="clientName" className="mb-1 block text-sm font-medium">
-          Client name
+          {t('form.clientName')}
         </label>
         <input
           id="clientName"
@@ -164,7 +154,7 @@ export function AppointmentForm({
       <div className="flex gap-4">
         <div className="flex-1">
           <label htmlFor="date" className="mb-1 block text-sm font-medium">
-            Date
+            {t('form.date')}
           </label>
           <input
             id="date"
@@ -178,7 +168,7 @@ export function AppointmentForm({
 
         <div className="flex-1">
           <label htmlFor="time" className="mb-1 block text-sm font-medium">
-            Time
+            {t('form.time')}
           </label>
           <input
             id="time"
@@ -193,7 +183,7 @@ export function AppointmentForm({
 
       <div>
         <label htmlFor="notes" className="mb-1 block text-sm font-medium">
-          Notes (optional)
+          {t('form.notes')}
         </label>
         <textarea
           id="notes"
@@ -208,7 +198,7 @@ export function AppointmentForm({
       {appointment && (
         <div>
           <label htmlFor="status" className="mb-1 block text-sm font-medium">
-            Status
+            {t('form.status')}
           </label>
           <select
             id="status"
@@ -218,9 +208,9 @@ export function AppointmentForm({
             }
             className={inputClass}
           >
-            <option value="pending">Pending</option>
-            <option value="completed">Completed</option>
-            <option value="canceled">Canceled</option>
+            <option value="pending">{t('status.pending')}</option>
+            <option value="completed">{t('status.completed')}</option>
+            <option value="canceled">{t('status.canceled')}</option>
           </select>
         </div>
       )}
@@ -229,7 +219,7 @@ export function AppointmentForm({
         type="submit"
         className="rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
       >
-        {appointment ? 'Save changes' : 'Save appointment'}
+        {appointment ? t('form.saveChanges') : t('form.save')}
       </button>
     </form>
   )

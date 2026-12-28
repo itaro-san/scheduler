@@ -33,5 +33,35 @@
     "toastCompleted": "Appointment completed!",
     "toastCanceled": "Appointment canceled.",
     "toastDeleted": "Appointment deleted."
+  },
+  "form": {
+    "title": "Title / service",
+    "clientName": "Client name",
+    "date": "Date",
+    "time": "Time",
+    "notes": "Notes (optional)",
+    "status": "Status",
+    "save": "Save appointment",
+    "saveChanges": "Save changes",
+    "toastFixFields": "Please fix the highlighted fields.",
+    "toastCreated": "Appointment created!",
+    "toastUpdated": "Appointment updated!"
+  },
+  "validation": {
+    "titleMin": "Title must have at least 3 characters.",
+    "clientNameMin": "Client name must have at least 2 characters.",
+    "dateRequired": "Date is required.",
+    "timeRequired": "Time is required.",
+    "notesMax": "Notes can have at most 300 characters.",
+    "pastDate": "Date and time cannot be in the past.",
+    "timeConflict": "There is already an appointment at this time."
+  },
+  "pages": {
+    "newTitle": "New appointment",
+    "editTitle": "Edit appointment",
+    "notFoundAppointment": "Appointment not found",
+    "notFoundAppointmentText": "This appointment does not exist or was deleted.",
+    "notFoundPage": "Page not found",
+    "backHome": "Back to home"
   }
 }

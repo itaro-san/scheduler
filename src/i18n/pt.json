@@ -33,5 +33,35 @@
     "toastCompleted": "Agendamento concluído!",
     "toastCanceled": "Agendamento cancelado.",
     "toastDeleted": "Agendamento excluído."
+  },
+  "form": {
+    "title": "Título / serviço",
+    "clientName": "Nome do cliente",
+    "date": "Data",
+    "time": "Horário",
+    "notes": "Observações (opcional)",
+    "status": "Status",
+    "save": "Salvar agendamento",
+    "saveChanges": "Salvar alterações",
+    "toastFixFields": "Corrija os campos destacados.",
+    "toastCreated": "Agendamento criado!",
+    "toastUpdated": "Agendamento atualizado!"
+  },
+  "validation": {
+    "titleMin": "O título deve ter pelo menos 3 caracteres.",
+    "clientNameMin": "O nome do cliente deve ter pelo menos 2 caracteres.",
+    "dateRequired": "A data é obrigatória.",
+    "timeRequired": "O horário é obrigatório.",
+    "notesMax": "As observações podem ter no máximo 300 caracteres.",
+    "pastDate": "A data e o horário não podem estar no passado.",
+    "timeConflict": "Já existe um agendamento neste horário."
+  },
+  "pages": {
+    "newTitle": "Novo agendamento",
+    "editTitle": "Editar agendamento",
+    "notFoundAppointment": "Agendamento não encontrado",
+    "notFoundAppointmentText": "Este agendamento não existe ou foi excluído.",
+    "notFoundPage": "Página não encontrada",
+    "backHome": "Voltar para o início"
   }
 }
