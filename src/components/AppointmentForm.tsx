@@ -109,6 +109,7 @@ export function AppointmentForm({
       hasTimeConflict(result.data.date, result.data.time, appointment?.id)
     ) {
       setErrors({ time: 'validation.timeConflict' })
+      toast.error(t('form.toastFixFields'))
       return
     }
 
