@@ -9,5 +9,29 @@
     "language": "Language",
     "english": "English",
     "portuguese": "Português"
+  },
+  "status": {
+    "pending": "Pending",
+    "completed": "Completed",
+    "canceled": "Canceled"
+  },
+  "home": {
+    "title": "Appointments",
+    "searchPlaceholder": "Search by title or client name",
+    "filterAll": "All",
+    "empty": "No appointments yet.",
+    "noMatch": "No appointments match your search or filter.",
+    "create": "Create appointment"
+  },
+  "card": {
+    "dateTime": "{{date}} at {{time}}",
+    "complete": "Complete",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete",
+    "confirmDelete": "Delete this appointment permanently?",
+    "toastCompleted": "Appointment completed!",
+    "toastCanceled": "Appointment canceled.",
+    "toastDeleted": "Appointment deleted."
   }
 }

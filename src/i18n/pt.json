@@ -9,5 +9,29 @@
     "language": "Idioma",
     "english": "English",
     "portuguese": "Português"
+  },
+  "status": {
+    "pending": "Pendente",
+    "completed": "Concluído",
+    "canceled": "Cancelado"
+  },
+  "home": {
+    "title": "Agendamentos",
+    "searchPlaceholder": "Buscar por título ou nome do cliente",
+    "filterAll": "Todos",
+    "empty": "Nenhum agendamento ainda.",
+    "noMatch": "Nenhum agendamento corresponde à busca ou ao filtro.",
+    "create": "Criar agendamento"
+  },
+  "card": {
+    "dateTime": "{{date}} às {{time}}",
+    "complete": "Concluir",
+    "cancel": "Cancelar",
+    "edit": "Editar",
+    "delete": "Excluir",
+    "confirmDelete": "Excluir este agendamento definitivamente?",
+    "toastCompleted": "Agendamento concluído!",
+    "toastCanceled": "Agendamento cancelado.",
+    "toastDeleted": "Agendamento excluído."
   }
 }

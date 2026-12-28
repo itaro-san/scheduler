@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import toast from 'react-hot-toast'
 import { Link } from 'react-router'
 import { useAppointments } from '../context/useAppointments'
@@ -5,25 +6,26 @@ import type { Appointment } from '../schemas/appointment.schema'
 import { StatusBadge } from './StatusBadge'
 
 export function AppointmentCard({ appointment }: { appointment: Appointment }) {
+  const { t } = useTranslation()
   const { updateAppointment, deleteAppointment } = useAppointments()
   const { id, title, clientName, date, time, notes, status } = appointment
 
   function handleComplete() {
     updateAppointment(id, { status: 'completed' })
-    toast.success('Appointment completed!')
+    toast.success(t('card.toastCompleted'))
   }
 
   function handleCancel() {
     updateAppointment(id, { status: 'canceled' })
-    toast.success('Appointment canceled.')
+    toast.success(t('card.toastCanceled'))
   }
 
   function handleDelete() {
-    const confirmed = window.confirm('Delete this appointment permanently?')
+    const confirmed = window.confirm(t('card.confirmDelete'))
     if (!confirmed) return
 
     deleteAppointment(id)
-    toast.success('Appointment deleted.')
+    toast.success(t('card.toastDeleted'))
   }
 
   return (
@@ -34,9 +36,7 @@ export function AppointmentCard({ appointment }: { appointment: Appointment }) {
       </div>
 
       <p className="text-sm text-gray-600">{clientName}</p>
-      <p className="mt-2 text-sm">
-        {date} at {time}
-      </p>
+      <p className="mt-2 text-sm">{t('card.dateTime', { date, time })}</p>
 
       {notes && <p className="mt-2 text-sm text-gray-500">{notes}</p>}
 
@@ -47,13 +47,13 @@ export function AppointmentCard({ appointment }: { appointment: Appointment }) {
               onClick={handleComplete}
               className="rounded bg-green-600 px-3 py-1 text-white hover:bg-green-700"
             >
-              Complete
+              {t('card.complete')}
             </button>
             <button
               onClick={handleCancel}
               className="rounded bg-yellow-500 px-3 py-1 text-white hover:bg-yellow-600"
             >
-              Cancel
+              {t('card.cancel')}
             </button>
           </>
         )}
@@ -61,13 +61,13 @@ export function AppointmentCard({ appointment }: { appointment: Appointment }) {
           to={`/appointments/${id}/edit`}
           className="rounded border px-3 py-1 text-gray-700 hover:border-blue-600"
         >
-          Edit
+          {t('card.edit')}
         </Link>
         <button
           onClick={handleDelete}
           className="rounded border border-red-300 px-3 py-1 text-red-600 hover:bg-red-50"
         >
-          Delete
+          {t('card.delete')}
         </button>
       </div>
     </li>
