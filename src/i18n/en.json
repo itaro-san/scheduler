@@ -3,5 +3,11 @@
     "home": "Home",
     "new": "New",
     "settings": "Settings"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "english": "English",
+    "portuguese": "Português"
   }
 }

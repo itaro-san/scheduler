@@ -3,5 +3,11 @@
     "home": "Início",
     "new": "Novo",
     "settings": "Configurações"
+  },
+  "settings": {
+    "title": "Configurações",
+    "language": "Idioma",
+    "english": "English",
+    "portuguese": "Português"
   }
 }
